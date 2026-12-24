@@ -3,11 +3,8 @@
     <h1 class="contact__title">{{ contactContent.title }}</h1>
     <p class="contact__description">{{ contactContent.description }}</p>
     <div class="contact__container">
-      <ContactInfo
-        :contactDetails="contactContent.contactDetails"
-        :socialLinks="contactContent.socialLinks"
-      />
       <ContactForm v-bind="contactContent.contactForm" />
+      <ContactInfo :socialLinks="contactContent.socialLinks" />
     </div>
   </section>
 </template>
@@ -51,34 +48,19 @@ useMetaTags(props.routeName);
   }
 
   &__container {
-    padding: 3rem;
+    padding: 3rem 0;
     background-color: transparent;
-    width: 100%;
-    max-width: 85rem;
+    width: calc(100% - 4rem);
+    max-width: 60rem;
     margin: 0 auto;
     display: flex;
-    justify-content: space-around;
-    flex-direction: column-reverse;
-    gap: 8rem;
-    flex: 0 1;
-
-    @include respond-to('small') {
-      max-width: 75rem;
-    }
-
-    @include respond-to('medium') {
-      gap: 4rem;
-    }
-
-    @include respond-to('large') {
-      max-width: 100rem;
-      padding: 3rem;
-      flex-direction: row;
-      align-items: center;
-    }
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
 
     .contact-form {
-      flex: 1 0 auto;
+      width: 100%;
+      min-width: 0;
     }
   }
 

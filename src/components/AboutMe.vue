@@ -4,14 +4,14 @@
     <h2 class="about-section__title">{{ aboutContent?.title }}</h2>
     <div class="about-section__container">
       <div class="about-section__img-wrapper" :class="{ hovered: isHovered }">
-        <figure class="about-section__img-figure">
+        <figure class="about-section__img-figure" v-on="figureHoverListeners">
           <img :src="aboutContent.imageUrl" alt="Sasha's photo" class="about-section__img" />
           <figcaption class="about-section__caption">{{ aboutContent?.fullName }}</figcaption>
         </figure>
       </div>
       <SeeMore v-if="isCompactTouchScreen" :text="aboutContent?.description" />
       <p v-else class="about-section__text">{{ aboutContent?.description }}</p>
-      <div class="about-section__actions">
+      <div v-if="showResumeButton" class="about-section__actions">
         <BaseButton
           :href="aboutContent?.resumeButton?.url"
           @mouseover="isHovered = true"
@@ -35,6 +35,15 @@ import { useContentStore } from '@/stores/contentStore';
 import { useScreenSize } from '@/composables/useScreenSize';
 
 const isHovered = ref(false);
+const showResumeButton = ref(false);
+const figureHoverListeners = computed(() =>
+  showResumeButton.value
+    ? {}
+    : {
+        mouseenter: () => (isHovered.value = true),
+        mouseleave: () => (isHovered.value = false),
+      },
+);
 const contentStore = useContentStore();
 const { isCompactTouchScreen } = useScreenSize();
 const aboutContent = computed(() => contentStore.content.about);

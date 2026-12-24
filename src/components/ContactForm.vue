@@ -44,6 +44,11 @@
       :disabled="isSubmitting"
     >
       {{ props.submitButton.text }}
+      <font-awesome-icon
+        v-if="!isSubmitting"
+        class="base-button__send-icon"
+        icon="fa-solid fa-envelope"
+      />
       <LoaderIcon v-if="isSubmitting" :size="2.4" />
     </BaseButton>
   </form>
