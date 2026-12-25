@@ -1,6 +1,6 @@
 <template>
   <footer class="footer">
-    <p class="footer__content">{{ footerContent?.text }}</p>
+    <p class="footer__content">Copyright © {{ copyrightYears }} {{ footerContent?.text }}</p>
   </footer>
 </template>
 
@@ -10,6 +10,9 @@ import { useContentStore } from '@/stores/contentStore';
 
 const contentStore = useContentStore();
 const footerContent = computed(() => contentStore.content.footer);
+const copyrightYears = computed(() => {
+  return new Date().getFullYear();
+});
 </script>
 
 <style scoped lang="scss">

@@ -20,8 +20,10 @@ export function useEmail() {
       );
       return { success: true };
     } catch (error) {
-      console.error('Email sending failed:', error);
-      return { success: false };
+      console.error(
+        `EmailJS failed (${error.status ?? 'unknown status'}): ${error.text || error.message || 'Unknown error'}`,
+      );
+      return { success: false, error };
     } finally {
       isSending.value = false;
     }

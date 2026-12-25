@@ -14,8 +14,11 @@
         </ul>
       </div>
       <div class="project-card__cta">
-        <BaseButton :href="props.sourceCode" target="_blank"
-          >Source Code <font-awesome-icon icon="fa-solid fa-terminal" />
+        <BaseButton
+          :href="props.sourceCode"
+          target="_blank"
+          >Source Code
+          <font-awesome-icon class="base-button__code-icon" icon="fa-solid fa-laptop-code" />
         </BaseButton>
       </div>
     </div>
@@ -133,9 +136,6 @@ const backgroundStyle = computed(() => ({
 
   &__cta {
     text-align: center;
-    .fa-terminal {
-      margin-left: 1.5rem;
-    }
   }
 
   &__price-box {
