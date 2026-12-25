@@ -31,3 +31,5 @@ coverage
 
 # Ignore environment variables
 .env
+/public/SashaSohrabi_CV*.pdf
+/public/Sasha_Sohrabi_Resume.pdf
