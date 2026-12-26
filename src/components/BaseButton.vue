@@ -69,8 +69,8 @@ const buttonClasses = computed(() => [`base-button--${props.variant}`]);
   cursor: pointer;
   border: 1px solid transparent;
   box-shadow:
-    inset 0 0 0 1px rgba($white, 0.08),
-    0 0 2px 0 rgba($picton-blue, 0.2);
+    inset 0 0 0 2px var(--button-highlight),
+    0 0 10px var(--button-glow);
   @include transition(box-shadow, 0.4s);
 
   &__content {
@@ -127,12 +127,20 @@ const buttonClasses = computed(() => [`base-button--${props.variant}`]);
   }
 
   &--primary {
+    --button-highlight: #{rgba($white, 0.16)};
+    --button-glow: #{rgba($picton-blue, 0.5)};
+    --button-hover-glow: #{rgba($picton-blue, 0.7)};
+
     background-color: $picton-blue;
     background-image: linear-gradient(to right bottom, rgba($white, 0.04), rgba($white, 0.3));
     color: $white;
   }
 
   &--secondary {
+    --button-highlight: #{rgba($picton-blue, 0.1)};
+    --button-glow: #{rgba($picton-blue, 0.25)};
+    --button-hover-glow: #{rgba($picton-blue, 0.45)};
+
     background-color: $white;
     background-image: none;
     color: $picton-blue;
@@ -142,17 +150,8 @@ const buttonClasses = computed(() => [`base-button--${props.variant}`]);
   &:hover,
   &:focus-visible {
     box-shadow:
-      inset 0 0 0 1px rgba($white, 0.08),
-      0 0 5px 0 rgba($picton-blue, 0.3);
-  }
-
-  &--secondary {
-    box-shadow: inset 0 0 0 1px rgba($white, 0.04);
-
-    &:hover,
-    &:focus-visible {
-      box-shadow: inset 0 0 0 1px rgba($white, 0.04);
-    }
+      inset 0 0 0 2px var(--button-highlight),
+      0 0 30px var(--button-hover-glow);
   }
 
   &:hover .base-button__background-icon,
@@ -183,6 +182,8 @@ const buttonClasses = computed(() => [`base-button--${props.variant}`]);
 
 @media (prefers-reduced-motion: reduce) {
   .base-button {
+    transition: none;
+
     &__background-icon,
     :deep(.base-button__code-icon),
     :deep(.base-button__send-icon) {
